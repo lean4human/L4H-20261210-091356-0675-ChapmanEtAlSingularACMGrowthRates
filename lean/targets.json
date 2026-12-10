@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091356-0675-ChapmanEtAlSingularACMGrowthRates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "An atom of $M_{a,b}$ is an element other than $1$ that cannot be written as a product of two elements of $M_{a,b}$ greater than $1$. For each positive integer $n$, consider all factorizations of $x^n$ into a finite multiset of atoms. In a factorization $x^n=u_1^{z_1}\\cdots u_k^{z_k}$, the atoms $u_i$ are distinct and the multiplicities $z_i$ are positive. Write $\\ell^M_0(x^n)$ for the maximum of $k$, $\\ell^m_1(x^n)$ for the minimum of $\\sum_{i=1}^k z_i$, and $\\ell^m_\\infty(x^n)$ for the minimum of $\\max_i z_i$. Each extremum is taken separately over all factorizations.\n\nDetermine the growth of these three functions as $n\\to\\infty$. Let $\\omega(t)$ count the distinct prime divisors of $t$, and put $r=\\omega(x)$ and $q=\\omega(d)$. Show that\n$$\\ell^M_0(x^n)=\\Theta\\!\\left(n^{(r-1)/r}\\right).$$\nBoth $\\ell^m_1(x^n)$ and $\\ell^m_\\infty(x^n)$ are $\\Theta(n)$ if $q=1$ and $\\Theta(1)$ if $q\\ge 2$. The bounds apply for all sufficiently large positive integers $n$ for each fixed $a,b,x$.",
+          "title": "Factorization length growth in singular arithmetical congruence monoids (Chapman et al., Question 3.8)",
+          "value": "The exponent for the largest number of distinct atoms is determined by the prime support of $x$. The two minimum lengths depend in growth order on the prime support of $\\gcd(a,b)$."
+        },
+        "zh": {
+          "statement": "$M_{a,b}$ 的原子是指不同于 $1$，且无法写成 $M_{a,b}$ 中两个大于 $1$ 的元素之积的元素。对每个正整数 $n$，一个原子分解是一个乘积等于 $x^n$ 的有限原子多重集。在分解 $x^n=u_1^{z_1}\\cdots u_k^{z_k}$ 中，原子 $u_i$ 两两不同，重数 $z_i$ 均为正整数。记 $k$ 的最大值为 $\\ell^M_0(x^n)$，$\\sum_{i=1}^k z_i$ 的最小值为 $\\ell^m_1(x^n)$，$\\max_i z_i$ 的最小值为 $\\ell^m_\\infty(x^n)$。三个极值分别在所有原子分解中求取。\n\n确定这三个函数在 $n\\to\\infty$ 时的增长阶。令 $\\omega(t)$ 表示 $t$ 的不同素因子个数，记 $r=\\omega(x)$、$q=\\omega(d)$。证明\n$$\\ell^M_0(x^n)=\\Theta\\!\\left(n^{(r-1)/r}\\right).$$\n若 $q=1$，则 $\\ell^m_1(x^n)$ 与 $\\ell^m_\\infty(x^n)$ 均为 $\\Theta(n)$。若 $q\\ge 2$，则两者均为 $\\Theta(1)$。对每组固定的 $a,b,x$，这些界对所有充分大的正整数 $n$ 成立。",
+          "title": "奇异算术同余幺半群中分解长度的增长阶（Chapman 等，问题 3.8）",
+          "value": "不同原子数的最大值的增长指数由 $x$ 的素因子集合决定。两个最小长度的增长阶由 $\\gcd(a,b)$ 的素因子集合决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Spencer Chapman",
+          "Eli B. Dugan",
+          "Shadi Gaskari",
+          "Emi Lycan",
+          "Sarah Mendoza De La Cruz",
+          "Christopher O’Neill",
+          "Vadim Ponomarenko"
+        ],
+        "locator": "§3, Question 3.8, printed p. 11 (PDF p. 11).",
+        "path": "README.md",
+        "prior_credit": "Chapman et al. posed Question 3.8 and established special cases in Example 3.3, Theorem 3.5 and Propositions 3.6–3.7. Banister et al., Theorem 2.3, and Baginski et al., Theorem 4.2, bounded the minimum ordinary length uniformly in the global case. The atom valuation bounds in the proof of Banister et al., Theorem 2.4(1), give linear growth of the minimum ordinary length in the local case. The pinned TrureTuring declaration gives all three rates for every singular arithmetical congruence monoid and every fixed nonunit.",
+        "revision": "9e3ba1b90105153691328b3ebf76bd48dbedb420",
+        "sha256": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3"
+      },
+      "state": "preparing",
+      "target_digest": "9b85c4a63d40ff39682188cd4f346f80aee6f425705cb920c6bdc403508fc7fd"
+    }
+  }
 }
