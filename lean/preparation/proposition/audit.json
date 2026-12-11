@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive modulus and gcd greater than 1 exclude modulus 1 and the regular class. All positive powers of a nonunit stay in the residue class by idempotence.",
+      "clause": "singular-domain",
+      "conclusion": "All three growth assertions concern powers of the same arbitrary fixed nonunit in the same singular multiplicative monoid.",
+      "definitions": "The set in the manuscript adjoins the unit 1 to the positive residue class. Its nonunits are exactly the numbers y greater than 1 congruent to a modulo b.",
+      "dependencies": "The nonunit predicate supplies the domain of atoms and of the fixed x. The quantified hypotheses occur in the final target declaration.",
+      "hypotheses": "The target requires positive a and b, idempotence a times a modulo b, gcd(a,b) greater than 1, and membership of x as a nonunit.",
+      "nonvacuity": "For instance, a=b=x=2 satisfies the local hypotheses, while a=b=x=6 satisfies the global hypotheses.",
+      "quantifiers": "The final target universally quantifies over the natural numbers a, b and x before choosing any asymptotic constants.",
+      "scope_and_credit": "The monoid definition is in Section 1, page 1. Section 3, pages 9–11, poses Question 3.8 for the singular monoids and x greater than 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive power of a nonunit exceeds 1, so the empty multiset cannot factor it. Zero coordinates in the source Section 3 are omitted from the multiset support.",
+      "clause": "atom-factorizations",
+      "conclusion": "The valid multisets and the source factorization tuples describe the same factorizations after ignoring zero coordinates and the order of the distinct atoms.",
+      "definitions": "An atom is a nonunit without a decomposition into two nonunits. Grouping equal entries of a multiset yields distinct atoms and their positive multiplicities.",
+      "dependencies": "The construction uses acmNonunit, acmAtom, Multiset.prod and the condition that each member of the multiset is an atom.",
+      "hypotheses": "The atomicity predicate uses the same residue class and strict inequality greater than 1 for both potential factors. Products are the natural-number multiplication of the source.",
+      "nonvacuity": "A nonunit either is atomic or splits into two strictly smaller nonunits, so descent gives a finite atomic factorization for every positive power.",
+      "quantifiers": "For each positive n and fixed a,b,x, the construction ranges over every finite multiset f whose product is x to the power n and whose entries are atoms.",
+      "scope_and_credit": "Equation (1.1) on page 1 and the factorization set in Section 3 on page 8 supply the source definitions for this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At each positive power the support is nonempty, so the finite supremum of counts is a positive maximum. The minimum of maximum counts is bounded above by the minimum total count.",
+      "clause": "three-extrema",
+      "conclusion": "acmMaxSupport takes the supremum of support sizes, acmMinLength the infimum of total multiplicities, and acmMinMaxMultiplicity the infimum of largest multiplicities.",
+      "definitions": "Finite support cardinality gives k, multiset cardinality gives the sum of multiplicities, and the supremum of counts over the support gives the largest multiplicity.",
+      "dependencies": "The three measure functions feed acmLengthValues and their respective sSup or sInf. The pointwise maximum count is at most the total count in the same multiset.",
+      "hypotheses": "The product and atom conditions in acmFactorization restrict the length value set to factorizations of the same nonunit power.",
+      "nonvacuity": "Every atom in a factorization divides the fixed power and every multiplicity is bounded because atoms exceed 1. The nonempty collections of length values are finite and all three extrema are attained.",
+      "quantifiers": "Each length is evaluated on all factorizations of a given power, and each of the three extrema is taken separately over that family.",
+      "scope_and_credit": "Section 1, pages 1–2, defines the lengths and Section 3, page 8, fixes the extremum directions used in Question 3.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain gives 1 ≤ q ≤ r. Thus q=1 and q≥2 are exhaustive, and the support exponent is defined even when r=1.",
+      "clause": "prime-support",
+      "conclusion": "The exponent is computed using the number r of distinct primes dividing x. The growth cases for the two minima use q, the number dividing d.",
+      "definitions": "The finite set primeFactors of each base number lists its distinct prime divisors. Its cardinality gives the number denoted by omega in the manuscript.",
+      "dependencies": "The counts use Nat.primeFactors.card for x and for the natural-number gcd. The positivity and divisibility observations follow from the frozen domain.",
+      "hypotheses": "The fixed x and d both exceed 1. Since d divides a and b and x is congruent to a modulo b, d also divides x.",
+      "nonvacuity": "For M(2,2) with x=2, both counts are one. For M(6,6) with x=6, both counts are two, giving a representative of each case.",
+      "quantifiers": "The prime support counts r and q are determined after a,b,x are fixed, and before the constants, thresholds and varying power index n are introduced.",
+      "scope_and_credit": "The v1 question asks for the rates. The formulas with r and q specify the answer recorded by the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r=1, the exponent r minus one is zero and the target bounds support between positive constants. The same two-sided formulation applies to all larger natural r.",
+      "clause": "maximum-support-growth",
+      "conclusion": "The target bounds n to the power r minus one above by a constant times the r-th power of the support, and bounds that r-th power above by another constant times n to the power r minus one. Positive real r-th roots give the displayed Theta order.",
+      "definitions": "The support function is the maximum number of distinct atoms among factorizations of x to the power n. Its exponent uses r, the distinct prime count of x.",
+      "dependencies": "This uses the support extremum, the prime support count of x and eventual natural inequalities. For the converse interpretation, suitable positive integer constants majorize the real coefficients after taking r-th powers.",
+      "hypotheses": "The frozen hypothesis x greater than 1 makes r positive. The threshold condition makes n positive, and both bounding constants are strictly positive.",
+      "nonvacuity": "Every positive power has a nonempty factorization and therefore positive support. The powers and the positive constants make both inequalities substantive.",
+      "quantifiers": "For every fixed admissible a,b,x, the lower and upper constants and a positive natural threshold are chosen before n, and the inequalities apply to every n at or above the threshold.",
+      "scope_and_credit": "This is the first component of Question 3.8. Propositions 3.6 and 3.7 on pages 10–11 give special cases with r equal to two or three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime support one for x is allowed. The eventual statement ranges over positive integer powers and includes all indices past the threshold irrespective of residue.",
+      "clause": "local-minima",
+      "conclusion": "The lower bound n ≤ C times the minimum of the largest multiplicity and the upper bound on the minimum total length by E times n, together with the ordered minima, give both Theta(n) assertions.",
+      "definitions": "The two functions are the minimum total number of atoms and the minimum largest multiplicity, with each minimum taken over all factorizations of the same power.",
+      "dependencies": "The middle inequality follows from the largest count being at most the sum of counts on each factorization. Both functions use independent minima of the same factorization family.",
+      "hypotheses": "The local hypothesis q=1 says that d is a positive power of a single prime. The other monoid hypotheses persist from the universally quantified domain.",
+      "nonvacuity": "This branch applies to M(2,2) with x=2. The factorizations of each positive power are nonempty and their two minimum lengths are positive.",
+      "quantifiers": "For every fixed admissible a,b,x with q=1, there exist positive natural constants and a threshold giving the entire chain for each n at or above the threshold.",
+      "scope_and_credit": "These are the local cases of the last two components of Question 3.8. Theorem 3.5 gives the example family in M(4,6), and Banister et al. supply the prior valuation bound for ordinary length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of exactly two primes is included. The positive threshold excludes x to the power zero, whose empty factorization has zero length.",
+      "clause": "global-minima",
+      "conclusion": "The chain from 1 through the minimum largest multiplicity and then the minimum ordinary length to a fixed C gives positive boundedness and thus Theta(1) for both functions.",
+      "definitions": "The ordinary minimum counts all atoms with multiplicity and the other minimum takes the least possible largest multiplicity. Both are natural-valued functions of the fixed element’s powers.",
+      "dependencies": "The chain uses both independently minimized lengths. The recorded upstream bound is uniform over all nonunits, and specialization to each positive power yields the required fixed-x chain.",
+      "hypotheses": "The global premise requires at least two distinct prime divisors of d. Membership and x greater than 1 ensure the positive powers remain nonunits.",
+      "nonvacuity": "For example, M(6,6) with x=6 meets the global hypothesis. Positivity of the minima on a nonunit follows from the nonempty atomic products.",
+      "quantifiers": "For every fixed admissible a,b,x with q≥2, a positive constant and threshold are chosen before n, and the positive lower bound and common upper bound apply to every n beyond that threshold.",
+      "scope_and_credit": "These are the global cases of the last two components of Question 3.8. Example 3.3 and the cited Banister and Baginski results supply prior boundedness results within their stated scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30de4b31f6eda91fde75b723f49b09db7caac192c40e030d320b1742db600bce",
+  "repository": "lean4human/L4H-20261210-091356-0675-ChapmanEtAlSingularACMGrowthRates",
+  "reviewer_operation": "site-review-VAG9rct7IC-S3Vi9tI578RYYsNr22NOS0xjJh81Ggsk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1.1) and the p-length definitions on pages 1–2 fix the atom multiplicities, and Section 3 on page 8 fixes the extrema and growth-rate scale. Question 3.8 on page 11 has three components. The target covers the maximal support with its own two-sided bound and covers each minimum in both exhaustive cases of the prime count of the gcd. The constants and thresholds follow the fixed monoid and element and precede the universal power index.",
+  "source_digest": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3",
+  "target_id": "proposition"
+}

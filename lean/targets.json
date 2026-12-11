@@ -24,6 +24,30 @@
           "value": "不同原子数的最大值的增长指数由 $x$ 的素因子集合决定。两个最小长度的增长阶由 $\\gcd(a,b)$ 的素因子集合决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The gcd exceeds one, so q≥1. It divides x by the nonunit congruence, so r≥q. This includes r=1 with exponent zero and q=2 in the global branch. Positive thresholds exclude the unit power.",
+        "correspondence": {
+          "conclusion": "The first conjunct is the positive integral power form of the two-sided support growth rate. The next two conjuncts bound both minimum lengths above and below on the linear or constant scale, according to q.",
+          "correspondence": "Grouping multiplicities sends factorizations in the source to precisely the multisets used by Lean. The same extrema give the target measures, and positive r-th roots convert the first pair of inequalities to the manuscript growth order.",
+          "definitions": "Section 1 equation (1.1), the p-length definitions and Section 3’s factorization set match multiplicative multisets of atoms and their support size, total cardinality and largest per-atom count.",
+          "hypotheses": "The domain consists of positive natural parameters, an idempotent residue, gcd greater than one and a fixed residue-class element greater than one. The two minimum-length branches use the distinct prime count of the gcd.",
+          "reviewer": "site-review-VAG9rct7IC-S3Vi9tI578RYYsNr22NOS0xjJh81Ggsk",
+          "scope": "The three conjuncts answer the complete Question 3.8 at the growth-order scale used in Section 3. They quantify over all eligible monoids and all fixed nonunits.",
+          "source_statement": "Section 3, Question 3.8, printed and PDF page 11 of arXiv:2411.17010v1, asks for the growth of the maximum support length and the two minimum lengths of the powers of a fixed nonunit in any singular ACM."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the residue, atomicity, factorizations and extrema directly. The audited statement and the archived TrureTuring result both use these multiset measures.",
+        "domains": "The source uses positive integers under multiplication and positive integer powers. Lean uses natural numbers with explicit positivity, residue and nonunit conditions that restrict to that domain.",
+        "evidence": {
+          "audit_sha256": "3564907fa54a760b68c1ee9c540eff2e36749fb9ffcbfbd415800eea48d1cea9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30de4b31f6eda91fde75b723f49b09db7caac192c40e030d320b1742db600bce"
+        },
+        "nonvacuity": "The assumptions are realized by the monoids M(2,2) and M(6,6) with x=2 and x=6 respectively. Descent gives factorizations for the positive powers, whose finite nonempty length-value collections have actual extrema.",
+        "preparer": "site-publication-9e3ba1b90105153691328b3ebf76bd48dbedb420",
+        "reviewer": "site-review-VAG9rct7IC-S3Vi9tI578RYYsNr22NOS0xjJh81Ggsk",
+        "source_sha256": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3",
+        "target_digest": "9b85c4a63d40ff39682188cd4f346f80aee6f425705cb920c6bdc403508fc7fd"
+      },
       "source": {
         "authors": [
           "Spencer Chapman",
@@ -40,7 +64,7 @@
         "revision": "9e3ba1b90105153691328b3ebf76bd48dbedb420",
         "sha256": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b85c4a63d40ff39682188cd4f346f80aee6f425705cb920c6bdc403508fc7fd"
     }
   }

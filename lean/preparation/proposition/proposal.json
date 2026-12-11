@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b\\ge 1$ be integers with $a^2\\equiv a\\pmod b$, and suppose $d=\\gcd(a,b)>1$. The singular arithmetical congruence monoid is $M_{a,b}=\\{1\\}\\cup\\{y\\in\\mathbb Z_{\\ge 1}:y\\equiv a\\pmod b\\}$ under multiplication. Fix $x\\in M_{a,b}$ with $x>1$.",
+      "id": "singular-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b x : ℕ, 0 < a → 0 < b → a * a ≡ a [MOD b] →\n    1 < a.gcd b → acmNonunit a b x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An atom of $M_{a,b}$ is an element other than $1$ that cannot be written as a product of two elements of $M_{a,b}$ greater than $1$. For each positive integer $n$, consider all factorizations of $x^n$ into a finite multiset of atoms. In a factorization $x^n=u_1^{z_1}\\cdots u_k^{z_k}$, the atoms $u_i$ are distinct and the multiplicities $z_i$ are positive.",
+      "id": "atom-factorizations",
+      "lean_fragment": "def acmNonunit (a b y : ℕ) : Prop :=\n  1 < y ∧ y ≡ a [MOD b]\n\ndef acmAtom (a b y : ℕ) : Prop :=\n  acmNonunit a b y ∧\n    ¬ ∃ u v, acmNonunit a b u ∧ acmNonunit a b v ∧ y = u * v\n\ndef acmFactorization (a b y : ℕ) (f : Multiset ℕ) : Prop :=\n  f.prod = y ∧ ∀ u ∈ f, acmAtom a b u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\ell^M_0(x^n)$ for the maximum of $k$, $\\ell^m_1(x^n)$ for the minimum of $\\sum_{i=1}^k z_i$, and $\\ell^m_\\infty(x^n)$ for the minimum of $\\max_i z_i$. Each extremum is taken separately over all factorizations.",
+      "id": "three-extrema",
+      "lean_fragment": "def acmSupportLength (f : Multiset ℕ) : ℕ := f.toFinset.card\n\ndef acmOrdinaryLength (f : Multiset ℕ) : ℕ := f.card\n\ndef acmMaxMultiplicity (f : Multiset ℕ) : ℕ := f.toFinset.sup f.count\n\ndef acmLengthValues (a b y : ℕ) (length : Multiset ℕ → ℕ) : Set ℕ :=\n  {k | ∃ f, acmFactorization a b y f ∧ length f = k}\n\nnoncomputable def acmMaxSupport (a b y : ℕ) : ℕ :=\n  sSup (acmLengthValues a b y acmSupportLength)\n\nnoncomputable def acmMinLength (a b y : ℕ) : ℕ :=\n  sInf (acmLengthValues a b y acmOrdinaryLength)\n\nnoncomputable def acmMinMaxMultiplicity (a b y : ℕ) : ℕ :=\n  sInf (acmLengthValues a b y acmMaxMultiplicity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega(t)$ count the distinct prime divisors of $t$, and put $r=\\omega(x)$ and $q=\\omega(d)$.",
+      "id": "prime-support",
+      "lean_fragment": "    let r := x.primeFactors.card\n    let q := (a.gcd b).primeFactors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\ell^M_0(x^n)=\\Theta\\!\\left(n^{(r-1)/r}\\right).$$",
+      "id": "maximum-support-growth",
+      "lean_fragment": "    (∃ C₁ C₂ N : ℕ, 0 < C₁ ∧ 0 < C₂ ∧ 0 < N ∧ ∀ n : ℕ, N ≤ n →\n      n ^ (r - 1) ≤ C₁ * (acmMaxSupport a b (x ^ n)) ^ r ∧\n      (acmMaxSupport a b (x ^ n)) ^ r ≤ C₂ * n ^ (r - 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $\\ell^m_1(x^n)$ and $\\ell^m_\\infty(x^n)$ are $\\Theta(n)$ if $q=1$ and $\\Theta(1)$ if $q\\ge 2$.",
+      "id": "local-minima",
+      "lean_fragment": "    (q = 1 → ∃ C E N : ℕ, 0 < C ∧ 0 < E ∧ 0 < N ∧ ∀ n : ℕ, N ≤ n →\n      n ≤ C * acmMinMaxMultiplicity a b (x ^ n) ∧\n      acmMinMaxMultiplicity a b (x ^ n) ≤ acmMinLength a b (x ^ n) ∧\n      acmMinLength a b (x ^ n) ≤ E * n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $\\ell^m_1(x^n)$ and $\\ell^m_\\infty(x^n)$ are $\\Theta(n)$ if $q=1$ and $\\Theta(1)$ if $q\\ge 2$.",
+      "id": "global-minima",
+      "lean_fragment": "    (2 ≤ q → ∃ C N : ℕ, 0 < C ∧ 0 < N ∧ ∀ n : ℕ, N ≤ n →\n      1 ≤ acmMinMaxMultiplicity a b (x ^ n) ∧\n      acmMinMaxMultiplicity a b (x ^ n) ≤ acmMinLength a b (x ^ n) ∧\n      acmMinLength a b (x ^ n) ≤ C)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e3ba1b90105153691328b3ebf76bd48dbedb420",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives two-sided bounds at all sufficiently large positive powers of each fixed nonunit. The support exponent is governed by the number of distinct primes of the element. The two minimum lengths are linear for a prime-power gcd and bounded above and below by positive constants for a gcd with at least two distinct prime factors.",
+      "credit": "Chapman, Dugan, Gaskari, Lycan, Mendoza De La Cruz, O’Neill and Ponomarenko posed Question 3.8 in arXiv:2411.17010v1 and established special cases. The cited work of Banister et al. and Baginski et al. supplies prior ordinary-length bounds. TrureTuring records the general formal result.",
+      "motivation": "Singular arithmetical congruence monoids exhibit different growth of extremal factorization lengths along powers. Question 3.8 asks for the growth orders of the three extrema left after Theorems 3.1 and 3.2.",
+      "statement": "An atom of $M_{a,b}$ is an element other than $1$ that cannot be written as a product of two elements of $M_{a,b}$ greater than $1$. For each positive integer $n$, consider all factorizations of $x^n$ into a finite multiset of atoms. In a factorization $x^n=u_1^{z_1}\\cdots u_k^{z_k}$, the atoms $u_i$ are distinct and the multiplicities $z_i$ are positive. Write $\\ell^M_0(x^n)$ for the maximum of $k$, $\\ell^m_1(x^n)$ for the minimum of $\\sum_{i=1}^k z_i$, and $\\ell^m_\\infty(x^n)$ for the minimum of $\\max_i z_i$. Each extremum is taken separately over all factorizations.\n\nDetermine the growth of these three functions as $n\\to\\infty$. Let $\\omega(t)$ count the distinct prime divisors of $t$, and put $r=\\omega(x)$ and $q=\\omega(d)$. Show that\n$$\\ell^M_0(x^n)=\\Theta\\!\\left(n^{(r-1)/r}\\right).$$\nBoth $\\ell^m_1(x^n)$ and $\\ell^m_\\infty(x^n)$ are $\\Theta(n)$ if $q=1$ and $\\Theta(1)$ if $q\\ge 2$. The bounds apply for all sufficiently large positive integers $n$ for each fixed $a,b,x$.",
+      "title": "Factorization length growth in singular arithmetical congruence monoids (Chapman et al., Question 3.8)"
+    },
+    "zh": {
+      "contribution": "命题对每个固定非单位元的所有充分大正整数次幂给出双边界。最大支撑大小的指数由该元素的不同素因子个数决定。最大重数的最小值与普通长度的最小值在最大公因数为素数幂时均线性增长，在含至少两个不同素因子时均有正的常数下界与常数上界。",
+      "credit": "Chapman、Dugan、Gaskari、Lycan、Mendoza De La Cruz、O’Neill 和 Ponomarenko 在 arXiv:2411.17010v1 提出问题 3.8 并证明若干特例。引文中 Banister 等与 Baginski 等提供已有的普通长度界。一般形式化结果登记在 TrureTuring。",
+      "motivation": "奇异算术同余幺半群中，同一元素各次幂的原子分解可呈现不同的长度增长阶。论文问题 3.8 询问定理 3.1 和 3.2 之后在奇异情形留下的三个极值。",
+      "statement": "$M_{a,b}$ 的原子是指不同于 $1$，且无法写成 $M_{a,b}$ 中两个大于 $1$ 的元素之积的元素。对每个正整数 $n$，一个原子分解是一个乘积等于 $x^n$ 的有限原子多重集。在分解 $x^n=u_1^{z_1}\\cdots u_k^{z_k}$ 中，原子 $u_i$ 两两不同，重数 $z_i$ 均为正整数。记 $k$ 的最大值为 $\\ell^M_0(x^n)$，$\\sum_{i=1}^k z_i$ 的最小值为 $\\ell^m_1(x^n)$，$\\max_i z_i$ 的最小值为 $\\ell^m_\\infty(x^n)$。三个极值分别在所有原子分解中求取。\n\n确定这三个函数在 $n\\to\\infty$ 时的增长阶。令 $\\omega(t)$ 表示 $t$ 的不同素因子个数，记 $r=\\omega(x)$、$q=\\omega(d)$。证明\n$$\\ell^M_0(x^n)=\\Theta\\!\\left(n^{(r-1)/r}\\right).$$\n若 $q=1$，则 $\\ell^m_1(x^n)$ 与 $\\ell^m_\\infty(x^n)$ 均为 $\\Theta(n)$。若 $q\\ge 2$，则两者均为 $\\Theta(1)$。对每组固定的 $a,b,x$，这些界对所有充分大的正整数 $n$ 成立。",
+      "title": "奇异算术同余幺半群中分解长度的增长阶（Chapman 等，问题 3.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091356-0675-ChapmanEtAlSingularACMGrowthRates",
+  "review_scope": {
+    "boundary_cases": "The gcd exceeds one, so q≥1. It divides x by the nonunit congruence, so r≥q. This includes r=1 with exponent zero and q=2 in the global branch. Positive thresholds exclude the unit power.",
+    "correspondence": {
+      "conclusion": "The first conjunct is the positive integral power form of the two-sided support growth rate. The next two conjuncts bound both minimum lengths above and below on the linear or constant scale, according to q.",
+      "correspondence": "Grouping multiplicities sends factorizations in the source to precisely the multisets used by Lean. The same extrema give the target measures, and positive r-th roots convert the first pair of inequalities to the manuscript growth order.",
+      "definitions": "Section 1 equation (1.1), the p-length definitions and Section 3’s factorization set match multiplicative multisets of atoms and their support size, total cardinality and largest per-atom count.",
+      "hypotheses": "The domain consists of positive natural parameters, an idempotent residue, gcd greater than one and a fixed residue-class element greater than one. The two minimum-length branches use the distinct prime count of the gcd.",
+      "reviewer": "site-review-VAG9rct7IC-S3Vi9tI578RYYsNr22NOS0xjJh81Ggsk",
+      "scope": "The three conjuncts answer the complete Question 3.8 at the growth-order scale used in Section 3. They quantify over all eligible monoids and all fixed nonunits.",
+      "source_statement": "Section 3, Question 3.8, printed and PDF page 11 of arXiv:2411.17010v1, asks for the growth of the maximum support length and the two minimum lengths of the powers of a fixed nonunit in any singular ACM."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the residue, atomicity, factorizations and extrema directly. The audited statement and the archived TrureTuring result both use these multiset measures.",
+    "domains": "The source uses positive integers under multiplication and positive integer powers. Lean uses natural numbers with explicit positivity, residue and nonunit conditions that restrict to that domain.",
+    "nonvacuity": "The assumptions are realized by the monoids M(2,2) and M(6,6) with x=2 and x=6 respectively. Descent gives factorizations for the positive powers, whose finite nonempty length-value collections have actual extrema.",
+    "preparer": "site-publication-9e3ba1b90105153691328b3ebf76bd48dbedb420",
+    "reviewer": "site-review-VAG9rct7IC-S3Vi9tI578RYYsNr22NOS0xjJh81Ggsk",
+    "source_sha256": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3",
+    "target_digest": "9b85c4a63d40ff39682188cd4f346f80aee6f425705cb920c6bdc403508fc7fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Spencer Chapman",
+      "Eli B. Dugan",
+      "Shadi Gaskari",
+      "Emi Lycan",
+      "Sarah Mendoza De La Cruz",
+      "Christopher O’Neill",
+      "Vadim Ponomarenko"
+    ],
+    "locator": "§3, Question 3.8, printed p. 11 (PDF p. 11).",
+    "path": "README.md",
+    "prior_credit": "Chapman et al. posed Question 3.8 and established special cases in Example 3.3, Theorem 3.5 and Propositions 3.6–3.7. Banister et al., Theorem 2.3, and Baginski et al., Theorem 4.2, bounded the minimum ordinary length uniformly in the global case. The atom valuation bounds in the proof of Banister et al., Theorem 2.4(1), give linear growth of the minimum ordinary length in the local case. The pinned TrureTuring declaration gives all three rates for every singular arithmetical congruence monoid and every fixed nonunit.",
+    "revision": "9e3ba1b90105153691328b3ebf76bd48dbedb420",
+    "sha256": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3"
+  },
+  "source_digest": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3",
+  "sources": {
+    "README.md": {
+      "sha256": "d6ee8f661f4385eb5739e378234dc250165fa0bb1e77edfc4a6394dde74c6ec3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef acmNonunit (a b y : ℕ) : Prop :=\n  1 < y ∧ y ≡ a [MOD b]\n\ndef acmAtom (a b y : ℕ) : Prop :=\n  acmNonunit a b y ∧\n    ¬ ∃ u v, acmNonunit a b u ∧ acmNonunit a b v ∧ y = u * v\n\ndef acmFactorization (a b y : ℕ) (f : Multiset ℕ) : Prop :=\n  f.prod = y ∧ ∀ u ∈ f, acmAtom a b u\n\ndef acmSupportLength (f : Multiset ℕ) : ℕ := f.toFinset.card\n\ndef acmOrdinaryLength (f : Multiset ℕ) : ℕ := f.card\n\ndef acmMaxMultiplicity (f : Multiset ℕ) : ℕ := f.toFinset.sup f.count\n\ndef acmLengthValues (a b y : ℕ) (length : Multiset ℕ → ℕ) : Set ℕ :=\n  {k | ∃ f, acmFactorization a b y f ∧ length f = k}\n\nnoncomputable def acmMaxSupport (a b y : ℕ) : ℕ :=\n  sSup (acmLengthValues a b y acmSupportLength)\n\nnoncomputable def acmMinLength (a b y : ℕ) : ℕ :=\n  sInf (acmLengthValues a b y acmOrdinaryLength)\n\nnoncomputable def acmMinMaxMultiplicity (a b y : ℕ) : ℕ :=\n  sInf (acmLengthValues a b y acmMaxMultiplicity)\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b x : ℕ, 0 < a → 0 < b → a * a ≡ a [MOD b] →\n    1 < a.gcd b → acmNonunit a b x →\n    let r := x.primeFactors.card\n    let q := (a.gcd b).primeFactors.card\n    (∃ C₁ C₂ N : ℕ, 0 < C₁ ∧ 0 < C₂ ∧ 0 < N ∧ ∀ n : ℕ, N ≤ n →\n      n ^ (r - 1) ≤ C₁ * (acmMaxSupport a b (x ^ n)) ^ r ∧\n      (acmMaxSupport a b (x ^ n)) ^ r ≤ C₂ * n ^ (r - 1)) ∧\n    (q = 1 → ∃ C E N : ℕ, 0 < C ∧ 0 < E ∧ 0 < N ∧ ∀ n : ℕ, N ≤ n →\n      n ≤ C * acmMinMaxMultiplicity a b (x ^ n) ∧\n      acmMinMaxMultiplicity a b (x ^ n) ≤ acmMinLength a b (x ^ n) ∧\n      acmMinLength a b (x ^ n) ≤ E * n) ∧\n    (2 ≤ q → ∃ C N : ℕ, 0 < C ∧ 0 < N ∧ ∀ n : ℕ, N ≤ n →\n      1 ≤ acmMinMaxMultiplicity a b (x ^ n) ∧\n      acmMinMaxMultiplicity a b (x ^ n) ≤ acmMinLength a b (x ^ n) ∧\n      acmMinLength a b (x ^ n) ≤ C)\n",
+    "state": "preparing",
+    "target_digest": "9b85c4a63d40ff39682188cd4f346f80aee6f425705cb920c6bdc403508fc7fd"
+  },
+  "target_id": "proposition"
+}
